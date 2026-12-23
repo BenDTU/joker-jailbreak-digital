@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Joker Jailbreak</title>
+<meta name="claude:search" content="Joker Jailbreak is a playable solitaire card game by Ramon Huiskamp: cancel red cards against black cards of the same total to tear down a wall and free the jester. Styled as a two-ink Victorian handbill with brickwork card backs, undo, hints and three difficulties.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e8d9b5">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="app">
+  <header id="masthead">
+    <p class="kicker">A solitaire in two inks</p>
+    <h1><span class="joker">Joker</span> <span class="jailbreak">Jailbreak</span></h1>
+    <p class="lede">Black cancels red of the same total.<br>Tear down one wall. Free the jester.</p>
+  </header>
+
+  <section id="yard" aria-label="The prison yard">
+    <div id="board"></div>
+    <div id="verdict" hidden></div>
+  </section>
+
+  <aside id="desk">
+    <div id="tally" aria-hidden="true"></div>
+    <p id="message" role="status" aria-live="polite"></p>
+
+    <div id="supply">
+      <button id="remainder" type="button"></button>
+      <div id="actions">
+        <button id="undo" type="button">Undo <kbd>U</kbd></button>
+        <button id="hint" type="button" title="The inside man can see every face-down card">Tip-off <kbd>H</kbd></button>
+        <button id="restart" type="button">Same deal</button>
+        <button id="new" type="button">New deal</button>
+      </div>
+    </div>
+
+    <div id="difficulty" role="radiogroup" aria-labelledby="difficulty-title">
+      <p id="difficulty-title">Corner stacks</p>
+      <label><input type="radio" name="difficulty" value="easy"><span>Easy <small>3 hidden</small></span></label>
+      <label><input type="radio" name="difficulty" value="standard" checked><span>Standard <small>2 hidden</small></span></label>
+      <label><input type="radio" name="difficulty" value="hard"><span>Hard <small>1 hidden</small></span></label>
+    </div>
+
+    <div id="footer">
+      <dl id="stats"></dl>
+      <p class="links">
+        <button id="rules-open" type="button" class="link">How to play</button>
+        <label class="link"><input type="checkbox" id="chalk" checked> Chalk marks</label>
+        <span id="case"></span>
+      </p>
+    </div>
+  </aside>
+</main>
+
+<div id="flight" aria-hidden="true"></div>
+
+<dialog id="rules" aria-labelledby="rules-title">
+  <form method="dialog"><button class="close" aria-label="Close">✕</button></form>
+  <h2 id="rules-title">House rules</h2>
+  <p class="goal">Clear one of the four <b>walls</b> (north, east, south or west) so the jester can walk out. Clearing a corner does not count: nobody squeezes through a corner.</p>
+  <ol>
+    <li><b>Cancel black against red</b> of exactly the same total. A black 6 goes against a red 6, or against a red 4 and a red 2 together.</li>
+    <li>Ace is 1, Jack 11, Queen 12, King 13.</li>
+    <li>Only the face-up card on top of each stack is in play. When it goes, the one beneath turns over.</li>
+    <li>At any time you may deal a card from the <b>Remainder</b> on top of the jester, at most three deep. It can be cancelled like any other card.</li>
+    <li>The jester cannot leave with cards on top of them. Clear those too.</li>
+    <li>You lose when nothing can be cancelled and nothing more can be dealt.</li>
+  </ol>
+  <p><b>Playing:</b> pick cards one at a time. As soon as the totals match, they go. Pick a card again to put it back. Keys: <kbd>D</kbd> deal, <kbd>U</kbd> undo, <kbd>H</kbd> tip-off, <kbd>Esc</kbd> let go.</p>
+  <p><b>Advice from the designer:</b> dig at the walls and try not to empty the corners, since every empty corner is one fewer card to match against.</p>
+  <p class="credit">Joker Jailbreak was designed by Ramon Huiskamp (Roofkat), inspired by Tom Francis’s Gridcannon.<br>
+    <a href="https://roofkat.itch.io/joker-jailbreak" target="_blank" rel="noopener">roofkat.itch.io/joker-jailbreak</a></p>
+</dialog>
+
+<script src="js/engine.js"></script>
+<script src="js/solver.js"></script>
+<script src="js/art.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "joker-jailbreak-digital",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A playable Joker Jailbreak solitaire, styled as a two-ink handbill.",
+  "scripts": {
+    "test": "node --test"
+  }
+}
