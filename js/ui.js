@@ -147,8 +147,7 @@
 
     const candidate = [...selection, source];
     const cards = candidate.map((s) => E.topCard(state(), s));
-    const verdictOn = E.classify(cards);
-    if (verdictOn === 'complete') return commit(candidate.slice().sort((a, b) => a - b));
+    if (E.isMatch(cards)) return commit(candidate.slice().sort((a, b) => a - b));
 
     const matches = E.findMatches(state());
     const reachable = matches.some((m) => candidate.every((s) => m.includes(s)));

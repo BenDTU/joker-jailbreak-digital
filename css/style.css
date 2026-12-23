@@ -63,7 +63,7 @@ h1 span { display: block; text-transform: uppercase; }
 #tally.holding .side { opacity: 1; }
 #tally .side.red { color: var(--red); }
 #tally b { display: block; font-family: 'JJ Ultra', serif; font-weight: 400; font-size: 32px; line-height: 1.2; }
-#tally .side span { display: block; font-family: 'JJ Gothic', sans-serif; font-size: 19px; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#tally .side span { display: block; font-family: 'JJ Gothic', sans-serif; font-size: 19px; letter-spacing: .06em; text-transform: uppercase; line-height: 1.15; }
 #tally .suit { width: .7em; height: .7em; margin-left: 1px; }
 .versus { align-self: center; font-style: italic; }
 

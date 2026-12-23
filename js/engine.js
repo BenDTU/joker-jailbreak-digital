@@ -63,48 +63,24 @@
     return pile.length ? pile[pile.length - 1] : null;
   }
 
-  /**
-   * 'complete'  one card of one colour equals the total of the other colour's cards
-   * 'partial'   more cards could still complete it
-   * 'invalid'   no additions could ever complete it
-   */
-  function classify(cards) {
-    let reds = 0, blacks = 0, redSum = 0, blackSum = 0;
-    for (const card of cards) {
-      if (isRed(card)) { reds++; redSum += rankOf(card); }
-      else { blacks++; blackSum += rankOf(card); }
-    }
-    if (reds === 0 || blacks === 0) return redSum + blackSum <= 13 ? 'partial' : 'invalid';
-    if (redSum === blackSum && (reds === 1 || blacks === 1)) return 'complete';
-    if (reds === 1 && blackSum < redSum) return 'partial';
-    if (blacks === 1 && redSum < blackSum) return 'partial';
-    return 'invalid';
+  /** Do these cards cancel? Red and black must reach the same total, with any number on each side. */
+  function isMatch(cards) {
+    let balance = 0;
+    for (const card of cards) balance += isRed(card) ? rankOf(card) : -rankOf(card);
+    return cards.length > 0 && balance === 0;
   }
 
   /** Every legal match on the table, each as a sorted list of sources. */
   function findMatches(state) {
     const open = [];
     for (let s = 0; s <= JESTER; s++) {
-      const card = topCard(state, s);
-      if (card !== null) open.push({ s, card });
+      if (topCard(state, s) !== null) open.push(s);
     }
-    const seen = new Set();
+    // At most nine cards are showing, so every combination can simply be tried.
     const matches = [];
-    for (const single of open) {
-      const others = open.filter((o) => isRed(o.card) !== isRed(single.card));
-      const target = rankOf(single.card);
-      (function pick(from, sum, chosen) {
-        if (sum === target) {
-          const sources = [single.s, ...chosen].sort((a, b) => a - b);
-          const key = sources.join('');
-          if (!seen.has(key)) { seen.add(key); matches.push(sources); }
-          return;
-        }
-        for (let i = from; i < others.length; i++) {
-          const next = sum + rankOf(others[i].card);
-          if (next <= target) pick(i + 1, next, [...chosen, others[i].s]);
-        }
-      })(0, 0, []);
+    for (let mask = 1; mask < 1 << open.length; mask++) {
+      const sources = open.filter((_, i) => mask & (1 << i));
+      if (isMatch(sources.map((s) => topCard(state, s)))) matches.push(sources);
     }
     return matches;
   }
@@ -133,7 +109,7 @@
 
   function play(state, sources) {
     const cards = sources.map((s) => topCard(state, s));
-    if (new Set(sources).size !== sources.length || cards.includes(null) || classify(cards) !== 'complete') {
+    if (new Set(sources).size !== sources.length || cards.includes(null) || !isMatch(cards)) {
       throw new Error('Illegal match: ' + sources.join(','));
     }
     const next = clone(state);
@@ -143,7 +119,7 @@
 
   return {
     WALLS, PILES, JESTER, WALL_HIDDEN, JESTER_LIMIT, DIFFICULTY,
-    rankOf, suitOf, isRed, mulberry32, shuffledDeck, deal, topCard, classify,
+    rankOf, suitOf, isRed, mulberry32, shuffledDeck, deal, topCard, isMatch,
     findMatches, canDraw, breachedWall, isWon, isLost, clone, draw, play,
   };
 });

@@ -8,6 +8,15 @@
 })(typeof self !== 'undefined' ? self : this, function (E) {
   'use strict';
 
+  /**
+   * A match that contains a smaller match can be played as two smaller ones with the same
+   * result, so the search only needs the ones that cannot be split.
+   */
+  function unsplittable(matches) {
+    const masks = matches.map((m) => m.reduce((bits, src) => bits | (1 << src), 0));
+    return matches.filter((_, i) => !masks.some((other) => other !== masks[i] && (other & masks[i]) === other));
+  }
+
   /** A move is 'draw' or a list of sources to match. */
   function solve(state, { limit = 400000 } = {}) {
     const dead = new Set();
@@ -41,7 +50,7 @@
       const k = key(s);
       if (dead.has(k)) return false;
 
-      const moves = E.findMatches(s)
+      const moves = unsplittable(E.findMatches(s))
         .map((m) => [weight(s, m), m])
         .sort((a, b) => b[0] - a[0]);
 

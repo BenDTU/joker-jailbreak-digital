@@ -35,26 +35,33 @@ test('a deal number always gives the same deal', () => {
 });
 
 test('black cancels red of the same total', () => {
-  assert.equal(E.classify([spade(6), heart(6)]), 'complete');
-  assert.equal(E.classify([spade(6), heart(4), diamond(2)]), 'complete');
-  assert.equal(E.classify([heart(13), spade(6), club(7)]), 'complete');
+  assert.equal(E.isMatch([spade(6), heart(6)]), true);
+  assert.equal(E.isMatch([spade(6), heart(4), diamond(2)]), true);
+  assert.equal(E.isMatch([heart(13), spade(6), club(7)]), true);
 });
 
-test('same colours never cancel, and neither do two cards against two', () => {
-  assert.notEqual(E.classify([spade(6), club(6)]), 'complete');
-  assert.notEqual(E.classify([heart(6), diamond(4), diamond(2)]), 'complete');
-  assert.equal(E.classify([spade(3), club(5), heart(2), diamond(6)]), 'invalid');
+test('there can be several cards on both sides', () => {
+  assert.equal(E.isMatch([spade(5), club(1), heart(4), diamond(2)]), true);
+  assert.equal(E.isMatch([spade(13), club(2), heart(6), diamond(5), heart(4)]), true);
 });
 
-test('partial selections are recognised', () => {
-  assert.equal(E.classify([spade(9), heart(4)]), 'partial');
-  assert.equal(E.classify([heart(4), diamond(5)]), 'partial');
-  assert.equal(E.classify([heart(9), diamond(5)]), 'invalid');
+test('one colour alone, or unequal totals, never cancel', () => {
+  assert.equal(E.isMatch([spade(6), club(6)]), false);
+  assert.equal(E.isMatch([heart(6), diamond(4), diamond(2)]), false);
+  assert.equal(E.isMatch([spade(3), club(5), heart(2), diamond(7)]), false);
+  assert.equal(E.isMatch([]), false);
 });
 
 test('findMatches lists each legal match once', () => {
   const s = position([spade(6), heart(6), heart(4), diamond(2)]);
   assert.deepEqual(E.findMatches(s).map(String).sort(), ['0,1', '0,2,3']);
+});
+
+test('a two-against-two match can be found and played', () => {
+  const s = position([spade(5), club(1), heart(4), diamond(2)]);
+  assert.deepEqual(E.findMatches(s), [[0, 1, 2, 3]]);
+  assert.equal(E.isWon(E.play(s, [0, 1, 2, 3])), true);
+  assert.equal(S.solve(s).status, 'winnable');
 });
 
 test('playing a match turns up the cards beneath and leaves the old state alone', () => {
